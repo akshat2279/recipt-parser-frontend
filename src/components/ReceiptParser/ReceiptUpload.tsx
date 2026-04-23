@@ -20,6 +20,16 @@ const ReceiptUpload: React.FC<IReceiptUploadProps> = ({
 	const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
 		const file = event.target.files?.[0];
 		if (file) {
+			// Check file size (max 5MB)
+			const maxSize = 5 * 1024 * 1024; // 5MB in bytes
+			if (file.size > maxSize) {
+				onError("File size must be less than 5MB");
+				setSelectedFile(null);
+				setFileName("");
+				event.target.value = ""; // Clear input
+				return;
+			}
+
 			setSelectedFile(file);
 			setFileName(file.name);
 		}
